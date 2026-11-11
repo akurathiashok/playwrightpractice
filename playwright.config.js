@@ -14,10 +14,10 @@ const config = defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    browsername: 'chromium',
+    browserName: 'chromium',
     headless: false,
     screenshot: 'only-on-failure',
-    trace: 'on-first-retry',
+    trace: 'on',
   },
 });
 module.exports = config;

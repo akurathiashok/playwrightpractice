@@ -21,7 +21,7 @@ class ApiUtils
         const orderResponse = await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order", {
             data: orderPayload,
             headers: {
-                'Authorization': this.getLoginToken(loginToken),
+                'Authorization': loginToken,
                 'Content-Type': 'application/json'
             }
         });
