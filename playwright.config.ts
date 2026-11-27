@@ -13,11 +13,16 @@ const config = defineConfig({
   },
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    browserName: 'chromium',
-    headless: false,
-    screenshot: 'only-on-failure',
-    trace: 'on',
-  },
+  
+      use: {
+        browserName: 'chromium',
+        headless: false,
+        screenshot: 'only-on-failure',
+        trace: 'on',
+        ignoreHTTPSErrors: true,
+        permissions: ['geolocation'],
+        //...devices['Galaxy S24']
+      },
+   
 });
-module.exports = config;
+export default config;

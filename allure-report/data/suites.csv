@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","7358","@Web End to End Test Flow for the product called iphone 13 pro","","2026-11-16","passed","2026-11-16","","EndtoendTestFlowPO.spec.js","",""
+"","19708","@Web End to End Test Flow for the product called ADIDAS ORIGINAL","","2026-11-16","passed","2026-11-16","","EndtoendTestFlowPO.spec.js","",""
+"","60271","@Web End to End Test Flow for the product called ZARA COAT 3","","2026-11-16","broken","2026-11-16","","EndtoendTestFlowPO.spec.js","",""
+"","60381","@Web End to End Test Flow","","2026-11-16","broken","2026-11-16","","EndtoendTestFlowUpdated.spec.js","",""
+"","3471","@Web Storage State Usage","","2026-11-16","passed","2026-11-16","","StorageStateUsage.spec.js","",""

@@ -5,12 +5,14 @@ test('My First Program', async({browser})=>
     
     const browserContext = await browser.newContext();
     const page = await browserContext.newPage();
+    //page.route('**/*.{css,jpg,png,jpeg}',route=>route.abort());
     const userName = page.locator("#username");
     const password = page.locator("#password");
     const signInBtn = page.locator("#signInBtn");
     const blinkLink = page.locator("[href*='documents-request']");
     const cardTitles = page.locator(".card-body a");
     const dropDown = page.locator("select.form-control");
+    
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
     console.log(await page.title());
     await expect(page).toHaveTitle("LoginPage Practise | Rahul Shetty Academy");
@@ -21,11 +23,13 @@ test('My First Program', async({browser})=>
     console.log(errorMsg);
     await expect(page.locator("[style*='block']")).toContainText("password");
     await userName.fill("");
-    await userName.fill("rahulshettyacademy");
-    await password.fill("Learning@830$3mK2");
+    await page.getByLabel('Username:').fill('rahulshettyacademy');
+    await page.getByLabel('Password:').fill('Learning@830$3mK2');
     await dropDown.selectOption("consult");
     await page.locator(".radiotextsty").last().click();
     await page.waitForLoadState('networkidle');
+    //await page.locator("#okayBtn").click();
+    await expect(page.getByRole('button', { name: 'Okay' })).toBeVisible();
     await page.locator("#okayBtn").click();
     console.log(await page.locator(".radiotextsty").last().isChecked());
     await expect(page.locator(".radiotextsty").last()).toBeChecked();
@@ -41,10 +45,11 @@ test('My First Program', async({browser})=>
     console.log(allProducts);
 })  
 
-test.only('Navigate to another page', async({browser})=>
+test('Navigate to another page', async({browser})=>
 {
     const browserContext = await browser.newContext();
     const page = await browserContext.newPage();
+    page.route('**/*.css',route=>route.abort());
     const userName = page.locator("#username");
     const password = page.locator("#password");
     const signInBtn = page.locator("#signInBtn");

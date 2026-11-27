@@ -1,6 +1,6 @@
 const {test, expect} = require("@playwright/test");
 
-test('End to End Test Flow', async({browser})=>
+test('@Web End to End Test Flow', async({browser})=>
 {
         const browserContext = await browser.newContext();
         const page = await browserContext.newPage();

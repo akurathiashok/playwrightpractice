@@ -13,11 +13,34 @@ const config = defineConfig({
   },
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    browserName: 'chromium',
-    headless: false,
-    screenshot: 'only-on-failure',
-    trace: 'on',
-  },
+  projects: [
+    {
+      name: 'safari',
+      use: {
+        browserName: 'webkit',
+        headless: false,
+        screenshot: 'only-on-failure',
+        trace: 'on',
+      },
+    },
+    {
+      name: 'chrome',
+      use: {
+        browserName: 'chromium',
+        headless: false,
+        screenshot: 'only-on-failure',
+        trace: 'on',
+      },
+    },
+    {
+      name: 'firefox',
+      use: {
+        browserName: 'firefox',
+        headless: false,
+        screenshot: 'only-on-failure',
+        trace: 'on',
+      },
+    },
+  ],
 });
-module.exports = config;
+export default config;

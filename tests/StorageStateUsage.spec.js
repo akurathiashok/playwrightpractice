@@ -18,7 +18,7 @@ test.beforeAll(async ({browser})=>
         webContext =await browser.newContext({storageState:'state.json'});
 })
 
-test('Storage State Usage', async()=>
+test('@Web Storage State Usage', async()=>
 {
         const page = await webContext.newPage();
         await page.goto("https://rahulshettyacademy.com/client/");
